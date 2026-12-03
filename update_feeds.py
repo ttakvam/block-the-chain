@@ -24,7 +24,7 @@ from urllib.parse import urlparse
 import idna
 
 DEFAULT_URL = "https://chainlist.org/rpcs.json"
-USER_AGENT = "block-the-chain-updater/1.0 (+https://github.com/block-the-chain)"
+USER_AGENT = "block-the-chain-updater/1.0 (+https://github.com/ttakvam/block-the-chain)"
 REPO_ROOT = Path(__file__).resolve().parent
 DEFAULT_ALLOWLIST = REPO_ROOT / "allowlist.txt"
 

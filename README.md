@@ -21,15 +21,17 @@ tests pass. It commits only when the indicators change.
 
 ## Feed URLs
 
-There is no public remote yet. Replace `<owner>` with the GitHub account that hosts the
-repository:
+Point the firewall at these raw GitHub URLs:
 
 ```text
-https://raw.githubusercontent.com/<owner>/block-the-chain/main/paloalto/ips.txt
-https://raw.githubusercontent.com/<owner>/block-the-chain/main/paloalto/domains.txt
-https://raw.githubusercontent.com/<owner>/block-the-chain/main/fortigate/ips.txt
-https://raw.githubusercontent.com/<owner>/block-the-chain/main/fortigate/domains.txt
+https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/ips.txt
+https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/domains.txt
+https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/ips.txt
+https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/domains.txt
 ```
+
+Firewalls fetch these URLs without authentication, so they work only while the repository is
+public.
 
 ## Feed format
 
