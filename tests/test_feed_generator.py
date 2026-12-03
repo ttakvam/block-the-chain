@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import copy
 import io
 import ipaddress
 import os
@@ -18,6 +19,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import update_feeds as uf  # noqa: E402
 
 FIXED_NOW = datetime(2026, 1, 2, 3, 4, 5, tzinfo=timezone.utc)
+
+CHAIN_NAMES = {
+    137: ("polygon", "Polygon"),
+    11155111: ("ethereum_sepolia", "Ethereum Sepolia"),
+    97: ("bnb_testnet", "BNB Smart Chain testnet"),
+    56: ("bnb", "BNB Smart Chain"),
+    1: ("ethereum", "Ethereum"),
+    8453: ("base", "Base"),
+    42161: ("arbitrum_one", "Arbitrum One"),
+}
+
+
+def chain_data():
+    return [
+        {"chainId": chain_id, "name": "renamed", "rpc": [
+            f"https://{prefix.replace('_', '-')}.example.com",
+            {"url": "https://shared.example.com"}
+        ]}
+        for chain_id, (prefix, _) in CHAIN_NAMES.items()
+    ] + [{"chainId": 9999, "rpc": ["https://unselected.example.com"]}]
 
 
 def nets(*values: str) -> list:
@@ -280,7 +301,8 @@ class MainTests(unittest.TestCase):
             self.assertEqual({p: p.read_bytes() for p in root.rglob("*.txt")}, before)
 
     def test_successful_run_writes_feeds(self):
-        data = [{"rpc": ["https://rpc.evil.com", {"url": "http://8.8.8.8:8545"}]}]
+        data = chain_data()
+        data[0]["rpc"].append({"url": "http://8.8.8.8:8545"})
         with tempfile.TemporaryDirectory() as tmp:
             with mock.patch.object(
                 uf, "fetch_chainlist_data", return_value=data
@@ -290,6 +312,145 @@ class MainTests(unittest.TestCase):
             self.assertEqual(
                 uf.read_feed_entries(Path(tmp) / "fortigate" / "ips.txt"), ["8.8.8.8"]
             )
+
+    def test_missing_chain_reports_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stderr = io.StringIO()
+            with mock.patch.object(
+                uf, "fetch_chainlist_data", return_value=chain_data()[1:]
+            ), contextlib.redirect_stderr(stderr):
+                rc = uf.main(["--output-dir", tmp])
+            self.assertEqual(rc, 1)
+            self.assertIn("137", stderr.getvalue())
+            self.assertEqual(list(Path(tmp).rglob("*.txt")), [])
+
+    def test_cli_drop_override_applies_to_scoped_feeds(self):
+        data = chain_data()
+        data[0]["rpc"] = [f"https://node{i}.example.com" for i in range(10)]
+        reduced = copy.deepcopy(data)
+        reduced[0]["rpc"] = reduced[0]["rpc"][:4]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            uf.update_chainlist_feeds(data, output_dir=root)
+            before = {p: p.read_bytes() for p in root.rglob("*.txt")}
+            with mock.patch.object(uf, "fetch_chainlist_data", return_value=reduced):
+                with contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(uf.main(["--output-dir", tmp]), 1)
+                self.assertEqual({p: p.read_bytes() for p in root.rglob("*.txt")}, before)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(uf.main(["--output-dir", tmp, "--max-drop-ratio", "1"]), 0)
+
+
+class ChainFeedTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.data = chain_data()
+
+    def snapshot(self):
+        return {p.relative_to(self.root): (p.read_bytes(), p.stat().st_mtime_ns)
+                for p in self.root.rglob("*.txt")}
+
+    def test_selection_files_metadata_and_shared_endpoints(self):
+        self.data.append({"chainId": 137, "rpc": [
+            "https://duplicate.example.com", "https://shared.example.com"
+        ]})
+        self.data.append({"chainId": "137", "rpc": ["https://wrong.example.com"]})
+        uf.update_chainlist_feeds(self.data, output_dir=self.root, now=FIXED_NOW)
+        expected = set()
+        for folder in ("paloalto", "fortigate"):
+            expected.update({f"{folder}/ips.txt", f"{folder}/domains.txt"})
+            full = uf.read_feed_entries(self.root / folder / "domains.txt")
+            self.assertIn("unselected.example.com", full)
+            self.assertIn("wrong.example.com", full)
+            for chain_id, (prefix, name) in CHAIN_NAMES.items():
+                for suffix in ("domain", "ip"):
+                    path = self.root / folder / f"{prefix}_{suffix}.txt"
+                    expected.add(str(path.relative_to(self.root)))
+                    self.assertIn(f"# Chain: {name} (ChainID: {chain_id})", path.read_text())
+                domains = uf.read_feed_entries(self.root / folder / f"{prefix}_domain.txt")
+                self.assertIn(f"{prefix.replace('_', '-')}.example.com", domains)
+                self.assertEqual(domains.count("shared.example.com"), 1)
+                self.assertNotIn("unselected.example.com", domains)
+                self.assertNotIn("wrong.example.com", domains)
+                for other, _ in CHAIN_NAMES.values():
+                    if other != prefix:
+                        self.assertNotIn(f"{other.replace('_', '-')}.example.com", domains)
+                self.assertEqual("duplicate.example.com" in domains, chain_id == 137)
+            self.assertNotIn("# Chain:", (self.root / folder / "domains.txt").read_text())
+        self.assertEqual({str(p) for p in self.snapshot()}, expected)
+        self.assertEqual(len(expected), 32)
+
+    def test_vendor_allowlist_and_placeholder(self):
+        self.data[0]["rpc"].extend([
+            "https://_service.example.com", "https://allow.example.com",
+            "http://8.8.8.8", "http://127.0.0.1",
+        ])
+        allow = uf.parse_allowlist(["allow.example.com", "8.8.8.8"])
+        uf.update_chainlist_feeds(self.data, output_dir=self.root, allowlist=allow)
+        pan = uf.read_feed_entries(self.root / "paloalto/polygon_domain.txt")
+        forti = uf.read_feed_entries(self.root / "fortigate/polygon_domain.txt")
+        self.assertNotIn("_service.example.com", pan)
+        self.assertIn("_service.example.com", forti)
+        self.assertNotIn("allow.example.com", forti)
+        for folder in ("paloalto", "fortigate"):
+            self.assertEqual(uf.read_feed_entries(self.root / folder / "polygon_ip.txt"),
+                             [uf.EMPTY_IP_PLACEHOLDER])
+
+    def test_missing_empty_allowlisted_and_vendor_invalid_abort_before_writing(self):
+        cases = []
+        missing = copy.deepcopy(self.data)
+        missing.pop(0)
+        cases.append((missing, None))
+        empty = copy.deepcopy(self.data)
+        empty[0]["rpc"] = []
+        cases.append((empty, None))
+        allowed = copy.deepcopy(self.data)
+        allowed[0]["rpc"] = ["https://allow.example.com"]
+        cases.append((allowed, uf.parse_allowlist(["allow.example.com"])))
+        invalid = copy.deepcopy(self.data)
+        invalid[0]["rpc"] = ["https://_only.example.com"]
+        cases.append((invalid, None))
+        for existing in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                if existing:
+                    uf.update_chainlist_feeds(self.data, output_dir=root)
+                before = {p: p.read_bytes() for p in root.rglob("*.txt")}
+                for data, allowlist in cases:
+                    with self.subTest(existing=existing, data=data[0]), self.assertRaisesRegex(
+                        uf.FeedError, "137"
+                    ):
+                        uf.update_chainlist_feeds(data, output_dir=root, allowlist=allowlist)
+                    self.assertEqual({p: p.read_bytes() for p in root.rglob("*.txt")}, before)
+
+    def test_chain_drop_guard_preflights_all_files_and_override(self):
+        self.data[0]["rpc"] = [f"https://node{i}.example.com" for i in range(10)]
+        self.data[-1]["rpc"].extend(f"https://other{i}.example.com" for i in range(30))
+        uf.update_chainlist_feeds(self.data, output_dir=self.root)
+        before = self.snapshot()
+        reduced = copy.deepcopy(self.data)
+        reduced[0]["rpc"] = reduced[0]["rpc"][:4]
+        with self.assertRaisesRegex(uf.FeedError, "polygon_domain.txt"):
+            uf.update_chainlist_feeds(reduced, output_dir=self.root)
+        self.assertEqual(self.snapshot(), before)
+        uf.update_chainlist_feeds(reduced, output_dir=self.root, max_drop_ratio=1.0)
+        self.assertEqual(len(uf.read_feed_entries(self.root / "paloalto/polygon_domain.txt")), 4)
+
+    def test_idempotence_and_only_affected_files_change(self):
+        uf.update_chainlist_feeds(self.data, output_dir=self.root, now=FIXED_NOW)
+        before = self.snapshot()
+        changed = uf.update_chainlist_feeds(copy.deepcopy(self.data), output_dir=self.root)
+        self.assertFalse(any(changed.values()))
+        self.assertEqual(self.snapshot(), before)
+        self.data[0]["rpc"].append("https://new.example.com")
+        changed = uf.update_chainlist_feeds(self.data, output_dir=self.root)
+        self.assertEqual(
+            {key for key, value in changed.items() if value},
+            {"paloalto_domains", "fortigate_domains",
+             "paloalto_polygon_domain", "fortigate_polygon_domain"},
+        )
 
 
 if __name__ == "__main__":

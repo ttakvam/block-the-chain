@@ -1,0 +1,22 @@
+# Vendor: Palo Alto Networks
+# Type: Domains
+# Source: https://chainlist.org/rpcs.json
+# Last updated: 2026-12-03 19:51:55 UTC
+# Chain: BNB Smart Chain testnet (ChainID: 97)
+api.zan.top
+bnb-testnet.api.onfinality.io
+bsc-rpc-public.chainpulse.cc
+bsc-testnet-rpc.publicnode.com
+bsc-testnet.4everland.org
+bsc-testnet.drpc.org
+bsc-testnet.public.blastapi.io
+bsc-testnet.rpc.sentio.xyz
+bsctestapi.terminet.io
+data-seed-prebsc-1-s1.bnbchain.org
+data-seed-prebsc-1-s2.bnbchain.org
+data-seed-prebsc-1-s3.bnbchain.org
+data-seed-prebsc-2-s1.bnbchain.org
+data-seed-prebsc-2-s2.bnbchain.org
+data-seed-prebsc-2-s3.bnbchain.org
+endpoints.omniatech.io
+lb.routeme.sh

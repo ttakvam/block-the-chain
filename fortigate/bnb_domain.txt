@@ -1,0 +1,58 @@
+# Vendor: Fortinet FortiGate
+# Type: Domains
+# Source: https://chainlist.org/rpcs.json
+# Last updated: 2026-12-03 19:51:55 UTC
+# Chain: BNB Smart Chain (ChainID: 56)
+0.48.club
+56.rpc.thirdweb.com
+api-bsc-mainnet-full.n.dwellir.com
+api.blockvectra.com
+api.zan.top
+binance-smart-chain-public.nodies.app
+binance.nodereal.io
+bnb-mainnet.rpc.thyme.sh
+bnb.api.onfinality.io
+bsc-dataseed.bnbchain.org
+bsc-dataseed1.bnbchain.org
+bsc-dataseed1.defibit.io
+bsc-dataseed1.ninicoin.io
+bsc-dataseed2.bnbchain.org
+bsc-dataseed2.defibit.io
+bsc-dataseed2.ninicoin.io
+bsc-dataseed3.bnbchain.org
+bsc-dataseed3.defibit.io
+bsc-dataseed3.ninicoin.io
+bsc-dataseed4.bnbchain.org
+bsc-dataseed4.defibit.io
+bsc-dataseed4.ninicoin.io
+bsc-mainnet.4everland.org
+bsc-mainnet.gateway.tatum.io
+bsc-mainnet.nodereal.io
+bsc-mainnet.public.blastapi.io
+bsc-rpc-public.chainpulse.cc
+bsc-rpc.blockreq.com
+bsc-rpc.publicnode.com
+bsc-ws-node.nariox.org
+bsc.api.pocket.network
+bsc.backrun.io
+bsc.blockpi.network
+bsc.blockrazor.xyz
+bsc.drpc.org
+bsc.meowrpc.com
+bsc.rpc.blxrbdn.com
+bsc.rpc.sentio.xyz
+lb.routeme.sh
+public-bsc-mainnet.fastnode.io
+public-bsc.nownodes.io
+public.1rpc.io
+rpc-bsc.48.club
+rpc-bsc.blockmachine.io
+rpc.backrunshield.com
+rpc.driftguard.live
+rpc.hostdefi.com
+rpc.nodeflare.app
+rpc.owlracle.info
+rpc.polysplit.cloud
+rpc.swiftnodes.io
+services.tokenview.io
+xrpc.cl
