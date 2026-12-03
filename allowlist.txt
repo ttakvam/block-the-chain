@@ -1,0 +1,18 @@
+# block-the-chain allowlist
+#
+# Indicators listed here are removed from every generated feed
+# (paloalto/ and fortigate/, IPs and domains).
+#
+# Format: one entry per line. Lines starting with '#' are comments.
+# Inline comments are not supported.
+#
+#   Domains:  exact host match only, e.g.  rpc.example.com
+#             (allowlisting example.com does NOT allowlist rpc.example.com;
+#             a leading "*." is stripped and treated as the exact host)
+#   IPs:      single address, CIDR or range, e.g.
+#             203.0.113.10
+#             203.0.113.0/24
+#             203.0.113.10-203.0.113.20
+#             An allowlisted subnet is carved out of larger blocked blocks.
+#
+# Add entries below this line.
