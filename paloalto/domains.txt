@@ -1,7 +1,7 @@
 # Vendor: Palo Alto Networks
 # Type: Domains
 # Source: https://chainlist.org/rpcs.json
-# Last updated: 2026-12-03 19:06:53 UTC
+# Last updated: 2026-12-04 13:05:31 UTC
 0.48.club
 01-gravelines-004-01.rpc.tatum.io
 01-gravelines-005-01.rpc.tatum.io
@@ -1898,6 +1898,7 @@ evm-rpc.evmost.silentvalidator.com
 evm-rpc.gemchain.org
 evm-rpc.gleec.com
 evm-rpc.humans.huginn.tech
+evm-rpc.lumera.io
 evm-rpc.mainnet.humans.zone
 evm-rpc.mtt.network
 evm-rpc.nibiru.fi
@@ -1921,6 +1922,7 @@ evm-t3.cronos.org
 evm-testnet.bronos.org
 evm-testnet.clawcoin.com
 evm-testnet.entangle.fi
+evm-testnet.incentium.org
 evm-testnet.nexis.network
 evm-testnet.qore.host
 evm-toolkit-api.evm.testnet.iotaledger.net
@@ -1953,6 +1955,7 @@ evm.genesisl1.firsttensor.com
 evm.gl1infra.online
 evm.haqq.sh
 evm.humans.stakepool.dev.br
+evm.incentium.org
 evm.infinitedrive.xyz
 evm.integralayer.com
 evm.kava-rpc.com
@@ -4154,8 +4157,6 @@ rpc.mcnblockchain.com
 rpc.meechain.live
 rpc.mekong.ethpandaops.io
 rpc.memecore.net
-rpc.memento.zeeve.online
-rpc.mementoblockchain.com
 rpc.merlinchain.io
 rpc.mersennet.com
 rpc.metabenzscan.com
