@@ -1,7 +1,7 @@
 # Vendor: Palo Alto Networks
 # Type: Domains
 # Source: https://chainlist.org/rpcs.json
-# Last updated: 2026-12-04 13:05:31 UTC
+# Last updated: 2026-12-14 12:58:49 UTC
 0.48.club
 01-gravelines-004-01.rpc.tatum.io
 01-gravelines-005-01.rpc.tatum.io
@@ -441,7 +441,6 @@
 2525.rpc.thirdweb.com
 25363.rpc.thirdweb.com
 254.rpc.thirdweb.com
-255.rpc.thirdweb.com
 2559.rpc.thirdweb.com
 256256.rpc.thirdweb.com
 2569.rpc.thirdweb.com
@@ -1106,6 +1105,7 @@ alpha-hk-http-geth.lumoz.org
 alpha-rpc-node-http.svmscan.io
 alpha-us-http-geth.lumoz.org
 alpha.monsoon.rainfall.one
+alpha.nowa.finance
 alphab.ai
 alphanet.load.network
 alphatestnet-evm-rpc.qubetics.work
@@ -1122,7 +1122,6 @@ apechain.drpc.org
 api-arbitrum-mainnet-archive.n.dwellir.com
 api-base-mainnet-archive.n.dwellir.com
 api-berachain-mainnet.n.dwellir.com
-api-blast-mainnet-archive.n.dwellir.com
 api-boba-mainnet.n.dwellir.com
 api-bsc-mainnet-full.n.dwellir.com
 api-celo-mainnet-archive.n.dwellir.com
@@ -1183,7 +1182,6 @@ api.infra.mainnet.somnia.network
 api.infra.testnet.somnia.network
 api.kaspaclassic.world
 api.kon-wallet.com
-api.kroma.network
 api.lcserve.net
 api.lcserve.org
 api.lux-test.network
@@ -1214,7 +1212,6 @@ api.s1.d.posichain.org
 api.s1.ps.hmny.io
 api.s1.t.hmny.io
 api.securerpc.com
-api.sepolia.kroma.network
 api.shardeum.org
 api.shasta.trongrid.io
 api.stateless.solutions
@@ -1261,7 +1258,6 @@ arbitrum-goerli.public.blastapi.io
 arbitrum-goerli.publicnode.com
 arbitrum-nova-rpc.publicnode.com
 arbitrum-nova.drpc.org
-arbitrum-nova.gateway.tenderly.co
 arbitrum-nova.public.blastapi.io
 arbitrum-one-mainnet.gateway.tatum.io
 arbitrum-one-public.nodies.app
@@ -1394,13 +1390,11 @@ beefledgerwallet.com
 bepolia.rpc.berachain.com
 bera.api.pocket.network
 berachain-bepolia.drpc.org
-berachain-bepolia.therpc.io
 berachain-mainnet.gateway.tatum.io
 berachain-rpc.blockreq.com
 berachain-rpc.publicnode.com
 berachain.drpc.org
 berachain.rpc.sentio.xyz
-berachain.therpc.io
 beresheet-evm.jelliedowl.net
 beresheet.jelliedowl.net
 bery.in
@@ -1421,8 +1415,6 @@ bitlazer.calderachain.xyz
 bittensor-lite-public.nodies.app
 bittensor-testnet-lite-public.nodies.app
 bittorrent.drpc.org
-blast-mainnet.rpc.sentio.xyz
-blast-public.nodies.app
 blast-rpc.publicnode.com
 blast-sepolia.drpc.org
 blast-testnet-public.nodies.app
@@ -1430,7 +1422,6 @@ blast.api.pocket.network
 blast.blockpi.network
 blast.din.dev
 blast.drpc.org
-blast.gateway.tenderly.co
 blastl2-mainnet.public.blastapi.io
 bleno.com.br
 blessnet-sepolia-testnet.rpc.caldera.xyz
@@ -2072,8 +2063,10 @@ flow-mainnet.gateway.tatum.io
 flow-testnet.gateway.tatum.io
 fncy-seed1.fncy.world
 fncy-testnet-seed.fncy.world
+forge-rpc.pyrax.org
 forno.celo-sepolia.celo-testnet.org
 forno.celo.org
+fortyx-dashboard.zerolayer-tools-01.workers.dev
 fraa-dancebox-3035-rpc.a.dancebox.tanssi.network
 fraa-dancebox-3050-rpc.a.dancebox.tanssi.network
 fraa-flashbox-2800-rpc.a.stagenet.tanssi.network
@@ -2088,6 +2081,7 @@ fraxtal.drpc.org
 fraxtal.gateway.tenderly.co
 free.testnet.stabilityprotocol.com
 frigate-rpc-mainnet.cyclenetwork.io
+frostbit.io
 fsc-dataseed1.fonscan.io
 fsc-dataseed2.fonscan.io
 fsc-dataseed3.fonscan.io
@@ -2127,7 +2121,6 @@ gemutest-rpc.gemuchain.io
 genesis-gn.com
 genesisl1.evm.utsa.tech
 geneva-rpc.moonchain.com
-gensyn-testnet.g.alchemy.com
 getblock.io
 geth-at.etc-network.info
 geth-mordor.etc-network.info
@@ -2191,7 +2184,6 @@ hashkey-testnet.drpc.org
 hashkey.drpc.org
 hashkeychain-testnet.alt.technology
 hatlas.rpc.hazlor.com
-haust-network-rpc.eu-north-2.gateway.fm
 heco.drpc.org
 hecoapi.terminet.io
 hecotestapi.terminet.io
@@ -2378,7 +2370,6 @@ kopli-rpc.rnk.dev
 kovan.optimism.io
 kr-4.pixelzx.com
 krest.unitedbloc.com
-kroma.drpc.org
 kublayer2.kubchain.io
 kublayer2.testnet.kubchain.io
 kultrpc.kultchain.com
@@ -2417,7 +2408,6 @@ linea-rpc.publicnode.com
 linea-sepolia-rpc.publicnode.com
 linea-sepolia.drpc.org
 linea-sepolia.infura.io
-linea-sepolia.therpc.io
 linea-testnet-zytron.zypher.game
 linea.api.pocket.network
 linea.drpc.org
@@ -2449,6 +2439,7 @@ mainapi.omaxray.com
 mainapi.omaxscan.com
 mainnet-1.rpc.banelabs.org
 mainnet-2.rpc.banelabs.org
+mainnet-alpha.nowa.finance
 mainnet-beta-rpc-2.irys.xyz
 mainnet-beta-rpc.irys.xyz
 mainnet-data.rubychain.io
@@ -2512,6 +2503,7 @@ mainnet-rpc.iopn.tech
 mainnet-rpc.kaichain.net
 mainnet-rpc.kbcfoundation.com
 mainnet-rpc.kymaticscan.online
+mainnet-rpc.layerk.com
 mainnet-rpc.lumia.org
 mainnet-rpc.mainnetz.io
 mainnet-rpc.memescan.io
@@ -2742,7 +2734,6 @@ merlin.drpc.org
 meta.evrice.com
 metall2-testnet.drpc.org
 metall2.drpc.org
-metis-andromeda.gateway.tenderly.co
 metis-andromeda.rpc.thirdweb.com
 metis-mainnet.public.blastapi.io
 metis-public.nodies.app
@@ -3001,7 +2992,7 @@ orderly.drpc.org
 oredex-node.oredex.finance
 orig.haichain.io
 ormos.integralayer.com
-ostia.devnet.romeprotocol.xyz
+ostia.testnet.romeprotocol.xyz
 ozean-poseidon-testnet.drpc.org
 ozean-testnet.rpc.caldera.xyz
 pacific-rpc.manta.network
@@ -3049,7 +3040,6 @@ polygon-amoy.drpc.org
 polygon-amoy.gateway.tatum.io
 polygon-amoy.gateway.tenderly.co
 polygon-amoy.rpc.thyme.sh
-polygon-amoy.therpc.io
 polygon-bor-amoy-rpc.publicnode.com
 polygon-bor-rpc.blockreq.com
 polygon-bor-rpc.publicnode.com
@@ -3079,6 +3069,8 @@ porcini.rootnet.app
 portalmainnet.orenium.org
 powergold.aurora.dev
 ppprototype.vercel.app
+pqc-rpc.myrxwallet.io
+pqc-testnet-rpc.myrxwallet.io
 pre-boc1.beonechain.com
 pre-rpc.bt.io
 pre.riverbit.io
@@ -3088,6 +3080,7 @@ previewnet.hashio.io
 prod-forge.prod.findora.org
 prod-testnet.prod.findora.org
 prom-rpc.eu-north-2.gateway.fm
+proof.unykorn.org
 proscan.pro
 proxy.thinkiumrpc.net
 proxy.wegochain.io
@@ -3136,6 +3129,7 @@ qeasyweb3.com
 qng.rpc.qitmeer.io
 qpn.svcs.ferrumnetwork.io
 quantum-rpc.ecroxscan.com
+quantum-solution-coin-explorer.webmaster-bc8.workers.dev
 quantumbit.foo
 quartz.api.onfinality.io
 quicknode1.peaq.xyz
@@ -3306,9 +3300,9 @@ rpc-hoodi.morph.network
 rpc-http-pub.d-bis.org
 rpc-indo-mainnet.satuchain.com
 rpc-internal.mezo.org
-rpc-kroma.rockx.com
 rpc-l1.inan.in.th
 rpc-l1.jibchain.net
+rpc-lab.aton-chain.com
 rpc-light.swissdlt.tech
 rpc-main.gurunetwork.ai
 rpc-main.phase.xyz
@@ -3374,7 +3368,6 @@ rpc-mainnet.zkevm.ternoa.network
 rpc-mantle.blockmachine.io
 rpc-megaeth-mainnet.globalstake.io
 rpc-merlin.rockx.com
-rpc-moksha-vana.josephtran.xyz
 rpc-msc.mindchain.info
 rpc-mumbai.mainnet.eraswap.network
 rpc-mumbai.maticvigil.com
@@ -3437,7 +3430,6 @@ rpc-test-d11k.dojima.network
 rpc-test.0xhash.io
 rpc-test.arthera.net
 rpc-test.gurunetwork.ai
-rpc-test.haust.network
 rpc-test.manoracoin.com
 rpc-test.orqus.io
 rpc-test.qday.info
@@ -3461,6 +3453,7 @@ rpc-testnet-pulsechain.g4mm4.io
 rpc-testnet-v1.foxchain.app
 rpc-testnet.6dochain.com
 rpc-testnet.acuteangle.com
+rpc-testnet.aegscan.com
 rpc-testnet.aiw3.io
 rpc-testnet.apexlayer.xyz
 rpc-testnet.arcturuschain.io
@@ -3497,7 +3490,6 @@ rpc-testnet.gokite.ai
 rpc-testnet.goldsmartchain.com
 rpc-testnet.gravity.xyz
 rpc-testnet.hausserver.xyz
-rpc-testnet.haust.app
 rpc-testnet.hika.network
 rpc-testnet.holodao.ai
 rpc-testnet.hybridchain.ai
@@ -3555,6 +3547,7 @@ rpc-testnet.xfair.ai
 rpc-testnet.xone.org
 rpc-testnet.xone.plus
 rpc-testnet.zcore.cash
+rpc-testnet.zebvixchain.com
 rpc-testnet3.wyzthchain.org
 rpc-uat.evm.mirasmanda.uz
 rpc-ubusuna.xeneascan.com
@@ -3591,6 +3584,7 @@ rpc.acuteangle.com
 rpc.adifoundation.ai
 rpc.adiri.tel
 rpc.adiri.telcoin.network
+rpc.aegscan.com
 rpc.aere.network
 rpc.agents-coin.com
 rpc.aicchain.io
@@ -3631,6 +3625,7 @@ rpc.apothem.network
 rpc.appchain.xyz
 rpc.arb-blueberry.gelato.digital
 rpc.arena-z.gg
+rpc.arficoin.com
 rpc.ariascan.org
 rpc.arieschain.org
 rpc.ark.io
@@ -3681,6 +3676,7 @@ rpc.bexchain.com
 rpc.bggchain.com
 rpc.bie.ai
 rpc.bighive-beets.com
+rpc.bilo.network
 rpc.binarychain.org
 rpc.binibit.com
 rpc.birdlayer.xyz
@@ -3712,6 +3708,7 @@ rpc.blockmaze.org
 rpc.blocknative.com
 rpc.blocksurety.net
 rpc.blocktonscan.com
+rpc.bloclabs.io
 rpc.bombchain.com
 rpc.bosagora.org
 rpc.boss.proofofplay.com
@@ -3725,6 +3722,7 @@ rpc.brainark.online
 rpc.brantley-global.com
 rpc.brcchain.io
 rpc.brochain.org
+rpc.bronkxbank.com
 rpc.bsquared.network
 rpc.bstchain.io
 rpc.bt.io
@@ -3837,6 +3835,7 @@ rpc.dexilla.com
 rpc.dgcr.dagcore.net
 rpc.diadata.org
 rpc.dimai.ai
+rpc.dimexchain.tech
 rpc.divchain.org
 rpc.dm2verse.dmm.com
 rpc.dnetwork.ai
@@ -3913,7 +3912,6 @@ rpc.evm.acala.network
 rpc.evm.dusk-3.devnet.astria.org
 rpc.evm.karura.network
 rpc.evm.mirasmanda.uz
-rpc.evm.pharos.testnet.cosmostation.io
 rpc.evm.testnet.cytonic.com
 rpc.evmos.test.theamsolutions.info
 rpc.evoexplorer.com
@@ -3972,6 +3970,7 @@ rpc.glue.net
 rpc.gmnetwork.ai
 rpc.gnosis.gateway.fm
 rpc.gnosischain.com
+rpc.goalmanager.io
 rpc.goalpha.org
 rpc.goat.network
 rpc.gobbl.io
@@ -3983,6 +3982,7 @@ rpc.goerli.linea.build
 rpc.goerli.mudit.blog
 rpc.goerli.optimism.gateway.fm
 rpc.gokite.ai
+rpc.goldchain.tech
 rpc.goldscan.gold
 rpc.goliath.net
 rpc.gomchain.com
@@ -4003,6 +4003,7 @@ rpc.ham.fun
 rpc.hanchain.cc
 rpc.haradev.com
 rpc.hashbit.org
+rpc.haust.gateway.fm
 rpc.haven1.org
 rpc.heima-parachain.heima.network
 rpc.helikon.io
@@ -4044,6 +4045,7 @@ rpc.intertrain.online
 rpc.intuition.systems
 rpc.iposlab.com
 rpc.itaninetworkchain.com
+rpc.iteradian.com
 rpc.itxchain.com
 rpc.j2o.io
 rpc.jaihochain.com
@@ -4067,6 +4069,7 @@ rpc.kardiachain.io
 rpc.kasplextest.xyz
 rpc.katana.network
 rpc.katanarpc.com
+rpc.kdartechnologies.io
 rpc.kenny-us-pool.com
 rpc.kiln.themerge.dev
 rpc.kinto.xyz
@@ -4076,6 +4079,7 @@ rpc.klaosnova.laosfoundation.io
 rpc.kriptoaman.com
 rpc.kudora.org
 rpc.kultchain.com
+rpc.kuspin.app
 rpc.kyotochain.io
 rpc.l2protocol.com
 rpc.laos.laosfoundation.io
@@ -4090,6 +4094,7 @@ rpc.lens.xyz
 rpc.letsplayfair.ai
 rpc.levko.io
 rpc.libertas.network
+rpc.lidex.tech
 rpc.lif3.com
 rpc.limonata.xyz
 rpc.linea.build
@@ -4138,6 +4143,7 @@ rpc.mainnet.t1protocol.com
 rpc.mainnet.taiko.xyz
 rpc.mainnet.taraxa.io
 rpc.mainnet.tempo.xyz
+rpc.mainnet.zama.org
 rpc.mainnet.zkamoeba.com
 rpc.makebitcoingreatagain.dev
 rpc.makiai.app
@@ -4171,6 +4177,7 @@ rpc.meversetestnet.io
 rpc.mfenx.com
 rpc.mfevscan.com
 rpc.mfx.network
+rpc.micincoin.my.id
 rpc.midl.xyz
 rpc.minato.soneium.org
 rpc.mintchain.io
@@ -4214,6 +4221,7 @@ rpc.nexera.network
 rpc.nexurachain.io
 rpc.nexus.mainnet.apexfusion.org
 rpc.nexus.testnet.apexfusion.org
+rpc.nexvora.network
 rpc.nillion.network
 rpc.nirmalxscan.com
 rpc.node1.etnd.pro
@@ -4268,6 +4276,8 @@ rpc.owshen.io
 rpc.oxinchain.io
 rpc.oxscan.io
 rpc.oychain.io
+rpc.oyonetwork.com
+rpc.oys.bio
 rpc.palmsmartchain.io
 rpc.parallaxprotocol.org
 rpc.paribu.network
@@ -4282,6 +4292,7 @@ rpc.peercash.io
 rpc.pentagon.games
 rpc.pepe-chain.vip
 rpc.perennial.foundation
+rpc.pgrcoin.com
 rpc.phala.network
 rpc.pharos.xyz
 rpc.phoenixplorer.com
@@ -4303,7 +4314,6 @@ rpc.polygon-blackberry.gelato.digital
 rpc.polygon-zkevm.gateway.fm
 rpc.polygonsupernet.public.arianee.net
 rpc.polynomial.fi
-rpc.polysplit.cloud
 rpc.poodl.org
 rpc.poolsmobility.com
 rpc.poolz.finance
@@ -4353,6 +4363,7 @@ rpc.rannta.com
 rpc.raptorchain.io
 rpc.realchain.io
 rpc.realforreal.gelato.digital
+rpc.receh.web.id
 rpc.recordercoin.org
 rpc.redstonechain.com
 rpc.rei.network
@@ -4382,6 +4393,7 @@ rpc.satori.vana.org
 rpc.satosh.ie
 rpc.sawasdeecoin.com
 rpc.scalind.com
+rpc.scar.network
 rpc.scimatic.net
 rpc.scroll.io
 rpc.scschain.com
@@ -4405,6 +4417,7 @@ rpc.shibarium.shib.io
 rpc.shibchain.org
 rpc.shibrpc.com
 rpc.shiden.astar.network
+rpc.shimonay.xyz
 rpc.shinarium.org
 rpc.shinescan.io
 rpc.shyft.network
@@ -4479,6 +4492,7 @@ rpc.tbwg.io
 rpc.tcgverse.xyz
 rpc.tea.xyz
 rpc.teamblockchain.team
+rpc.telcoin.network
 rpc.telos.net
 rpc.tenet.org
 rpc.tensora.sh
@@ -4630,14 +4644,15 @@ rpc.two-trader.io
 rpc.uatvo.com
 rpc.ubitscan.io
 rpc.uchain.link
+rpc.ulejra.org
 rpc.uniport.network
 rpc.unique.network
 rpc.unit0.dev
 rpc.univexnetwork.org
 rpc.unpchain.com
 rpc.unreal-orbit.gelato.digital
-rpc.uschain.network
 rpc.usebrainchain.com
+rpc.uselog.xyz
 rpc.uxlinkone.com
 rpc.v4.testnet.pulsechain.com
 rpc.va.hetu.org
@@ -4824,6 +4839,7 @@ rpc2.ftnscan.io
 rpc2.garudachain.id
 rpc2.gembascan.io
 rpc2.gene.network
+rpc2.goalmanager.io
 rpc2.iposlab.com
 rpc2.istchain.org
 rpc2.kekchain.com
@@ -4945,6 +4961,7 @@ sapphire.oasis.io
 saturn-rpc.swanchain.io
 sc-rpc.dpu.ac.th
 scan.actumic.com
+scar.network
 scdo.com.au
 scroll-mainnet.chainstacklabs.com
 scroll-mainnet.public.blastapi.io
@@ -5239,6 +5256,7 @@ testnet-rpc.bitlayer-rpc.com
 testnet-rpc.bitlayer.org
 testnet-rpc.bitroot.co
 testnet-rpc.blastblockchain.com
+testnet-rpc.bloclabs.io
 testnet-rpc.bloomgenesis.com
 testnet-rpc.bsquared.network
 testnet-rpc.callisto.network
@@ -5276,6 +5294,7 @@ testnet-rpc.irys.xyz
 testnet-rpc.ivarex.com
 testnet-rpc.juchain.org
 testnet-rpc.kaichain.net
+testnet-rpc.kuspin.app
 testnet-rpc.kymaticscan.online
 testnet-rpc.latestcoin.io
 testnet-rpc.layeredge.io
@@ -5292,6 +5311,7 @@ testnet-rpc.mazze.io
 testnet-rpc.meld.com
 testnet-rpc.mocachain.org
 testnet-rpc.monad.xyz
+testnet-rpc.mwchain.io
 testnet-rpc.nal.network
 testnet-rpc.neutrinoschain.com
 testnet-rpc.oeblock.com
@@ -5301,6 +5321,7 @@ testnet-rpc.optimusz7.com
 testnet-rpc.orangechain.xyz
 testnet-rpc.orderly.org
 testnet-rpc.oredex.finance
+testnet-rpc.oys.bio
 testnet-rpc.plasma.to
 testnet-rpc.plume.org
 testnet-rpc.pochain.io
@@ -5464,6 +5485,7 @@ testnet.valuechain.xyz
 testnet.vcity.app
 testnet.vexascan.com
 testnet.vexidus.io
+testnet.virbicoin.com
 testnet.x-phere.com
 testnet.zkevm.cronos.org
 testnet1.haymo.network
@@ -5523,7 +5545,6 @@ tron-mainnet.gateway.tatum.io
 tron.api.pocket.network
 tron.drpc.org
 tron.rpc.sentio.xyz
-tron.therpc.io
 trpc.devianttoken.net
 trpc.lovely.network
 tsfapi.europool.me
@@ -5565,6 +5586,7 @@ vemp-horizon.calderachain.xyz
 vertex-rpc.ecroxscan.com
 vesuvius-rpc.litprotocol.com
 vexascan.com
+vflow-rpc.n.dwellir.com
 vflow-rpc.zkverify.io
 vflow-volta-rpc.zkverify.io
 viction-testnet.drpc.org
@@ -5579,6 +5601,7 @@ volta-rpc.energyweb.org
 vorascan.io
 vpioneer.infragrid.v.network
 vsc-dataseed.vyvo.org
+wallet-rpc-lab.aton-chain.com
 wallet.voidchain.net
 wallet.wegochain.io
 wallrpc.pirl.io
@@ -5743,7 +5766,6 @@ xcap-mainnet.relay.xcap.network
 xcap-milvine.relay.xcap.network
 xchain-rpc.kuma.bid
 xchain-testnet-rpc.kuma.bid
-xdai-archive.blockscout.com
 xdc-mainnet.gateway.tatum.io
 xdc-testnet.drpc.org
 xlayer-mainnet.rpc.sentio.xyz
