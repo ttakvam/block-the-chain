@@ -1,7 +1,7 @@
 # Vendor: Fortinet FortiGate
 # Type: Domains
 # Source: https://chainlist.org/rpcs.json
-# Last updated: 2026-12-03 19:51:55 UTC
+# Last updated: 2026-12-15 17:04:02 UTC
 # Chain: Ethereum (ChainID: 1)
 1.rpc.thirdweb.com
 api-ethereum-mainnet-reth.n.dwellir.com
@@ -52,7 +52,6 @@ rpc.hostdefi.com
 rpc.mevblocker.io
 rpc.nodeflare.app
 rpc.owlracle.info
-rpc.polysplit.cloud
 rpc.swiftnodes.io
 services.tokenview.io
 singapore.rpc.blxrbdn.com
