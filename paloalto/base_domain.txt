@@ -1,0 +1,41 @@
+# Vendor: Palo Alto Networks
+# Type: Domains
+# Source: https://chainlist.org/rpcs.json
+# Last updated: 2026-12-03 19:51:55 UTC
+# Chain: Base (ChainID: 8453)
+8453.rpc.thirdweb.com
+api-base-mainnet-archive.n.dwellir.com
+api.blockvectra.com
+api.zan.top
+base-mainnet.gateway.tatum.io
+base-mainnet.public.blastapi.io
+base-public.nodies.app
+base-rpc.blockreq.com
+base-rpc.publicnode.com
+base.api.onfinality.io
+base.api.pocket.network
+base.daybreak-rpc.network
+base.drpc.org
+base.gateway.tenderly.co
+base.meowrpc.com
+base.public.blockpi.network
+base.rpc.blxrbdn.com
+base.rpc.sentio.xyz
+developer-access-mainnet.base.org
+gateway.tenderly.co
+lb.routeme.sh
+li-fi-base.intustechno.workers.dev
+mainnet.base.org
+public.1rpc.io
+rpc-base.blockmachine.io
+rpc.baseazul.dev
+rpc.degenprotocol.io
+rpc.driftguard.live
+rpc.hostdefi.com
+rpc.nodeflare.app
+rpc.numa.network
+rpc.owlracle.info
+rpc.satelink.network
+rpc.swiftnodes.io
+rpcfree.com
+xrpc.cl

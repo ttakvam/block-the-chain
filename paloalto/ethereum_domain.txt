@@ -1,0 +1,63 @@
+# Vendor: Palo Alto Networks
+# Type: Domains
+# Source: https://chainlist.org/rpcs.json
+# Last updated: 2026-12-03 19:51:55 UTC
+# Chain: Ethereum (ChainID: 1)
+1.rpc.thirdweb.com
+api-ethereum-mainnet-reth.n.dwellir.com
+api.blockvectra.com
+api.mycryptoapi.com
+api.securerpc.com
+api.zan.top
+cloudflare-eth.com
+eth-mainnet.4everland.org
+eth-mainnet.g.alchemy.com
+eth-mainnet.nodereal.io
+eth-mainnet.public.blastapi.io
+eth-mainnet.rpcfast.com
+eth.api.onfinality.io
+eth.api.pocket.network
+eth.backrun.io
+eth.blockrazor.xyz
+eth.blocktailor.com
+eth.drpc.org
+eth.meowrpc.com
+eth.merkle.io
+eth.rpc.blxrbdn.com
+ethereum-json-rpc.stakely.io
+ethereum-mainnet.gateway.tatum.io
+ethereum-mainnet.rpc.thyme.sh
+ethereum-public.nodies.app
+ethereum-rpc.blockreq.com
+ethereum-rpc.publicnode.com
+ethereum.public.blockpi.network
+ethereumnodelight.app.runonflux.io
+ethras.org
+gateway.tenderly.co
+lb.routeme.sh
+mainnet.eth.cloud.ava.do
+mainnet.gateway.tenderly.co
+mainnet.rpc.sentio.xyz
+one.valve.city
+public-eth.nownodes.io
+public.1rpc.io
+rpc-eth.blockmachine.io
+rpc.blocknative.com
+rpc.chain49.com
+rpc.driftguard.live
+rpc.eth.gateway.fm
+rpc.flashbots.net
+rpc.fullsend.to
+rpc.hostdefi.com
+rpc.mevblocker.io
+rpc.nodeflare.app
+rpc.owlracle.info
+rpc.polysplit.cloud
+rpc.swiftnodes.io
+services.tokenview.io
+singapore.rpc.blxrbdn.com
+uk.rpc.blxrbdn.com
+virginia.rpc.blxrbdn.com
+virtual.mainnet.rpc.tenderly.co
+ws-rpc.graffiti.farm
+xrpc.cl

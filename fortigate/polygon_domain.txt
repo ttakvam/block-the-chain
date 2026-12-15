@@ -1,0 +1,38 @@
+# Vendor: Fortinet FortiGate
+# Type: Domains
+# Source: https://chainlist.org/rpcs.json
+# Last updated: 2026-12-03 19:51:55 UTC
+# Chain: Polygon (ChainID: 137)
+137.rpc.thirdweb.com
+api-polygon-mainnet-full.n.dwellir.com
+api.blockvectra.com
+api.zan.top
+gateway.tenderly.co
+lb.routeme.sh
+matic.rpc.sentio.xyz
+poly.api.pocket.network
+polygon-bor-rpc.blockreq.com
+polygon-bor-rpc.publicnode.com
+polygon-mainnet.4everland.org
+polygon-mainnet.g.alchemy.com
+polygon-mainnet.gateway.tatum.io
+polygon-mainnet.public.blastapi.io
+polygon-mainnet.rpc.thyme.sh
+polygon-mainnet.rpcfast.com
+polygon-public.nodies.app
+polygon.api.onfinality.io
+polygon.drpc.org
+polygon.gateway.tenderly.co
+public.1rpc.io
+public.blazingnode.com
+rpc-mainnet.matic.quiknode.pro
+rpc-polygon.blockmachine.io
+rpc.ankr.com
+rpc.driftguard.live
+rpc.hostdefi.com
+rpc.nodeflare.app
+rpc.owlracle.info
+rpc.satelink.network
+rpc.swiftnodes.io
+rpcfree.com
+xrpc.cl

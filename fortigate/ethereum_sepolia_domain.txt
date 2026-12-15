@@ -1,0 +1,28 @@
+# Vendor: Fortinet FortiGate
+# Type: Domains
+# Source: https://chainlist.org/rpcs.json
+# Last updated: 2026-12-03 19:51:55 UTC
+# Chain: Ethereum Sepolia (ChainID: 11155111)
+api.blockvectra.com
+api.zan.top
+eth-sepolia-testnet.api.pocket.network
+eth-sepolia.api.onfinality.io
+eth-sepolia.g.alchemy.com
+eth-sepolia.public.blastapi.io
+eth-testnet.4everland.org
+ethereum-sepolia-public.nodies.app
+ethereum-sepolia-rpc.blockreq.com
+ethereum-sepolia-rpc.publicnode.com
+ethereum-sepolia.gateway.tatum.io
+ethereum-sepolia.rpc.thyme.sh
+gateway.tenderly.co
+lb.routeme.sh
+public.1rpc.io
+rpc.owlracle.info
+rpc.sepolia.ethpandaops.io
+rpc.sepolia.org
+rpc2.sepolia.org
+sepolia.drpc.org
+sepolia.gateway.tenderly.co
+sepolia.rpc.sentio.xyz
+xrpc.cl

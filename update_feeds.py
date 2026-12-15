@@ -60,6 +60,26 @@ class FeedSpec:
     path: Path
     vendor: str
     feed_type: str
+    chain_name: str | None = None
+    chain_id: int | None = None
+
+
+@dataclass(frozen=True)
+class ChainSpec:
+    chain_id: int
+    prefix: str
+    name: str
+
+
+CHAINS = (
+    ChainSpec(137, "polygon", "Polygon"),
+    ChainSpec(11155111, "ethereum_sepolia", "Ethereum Sepolia"),
+    ChainSpec(97, "bnb_testnet", "BNB Smart Chain testnet"),
+    ChainSpec(56, "bnb", "BNB Smart Chain"),
+    ChainSpec(1, "ethereum", "Ethereum"),
+    ChainSpec(8453, "base", "Base"),
+    ChainSpec(42161, "arbitrum_one", "Arbitrum One"),
+)
 
 
 @dataclass(frozen=True)
@@ -346,7 +366,8 @@ def utc_timestamp(now: datetime | None = None) -> str:
 
 
 def render_feed(
-    vendor: str, feed_type: str, entries: list[str], source: str, timestamp: str
+    vendor: str, feed_type: str, entries: list[str], source: str, timestamp: str,
+    chain_name: str | None = None, chain_id: int | None = None,
 ) -> str:
     header = [
         f"# Vendor: {vendor}",
@@ -354,6 +375,8 @@ def render_feed(
         f"# Source: {source}",
         f"# Last updated: {timestamp}",
     ]
+    if chain_name is not None:
+        header.append(f"# Chain: {chain_name} (ChainID: {chain_id})")
     return "\n".join(header + entries) + "\n"
 
 
@@ -389,7 +412,10 @@ def update_feed_file(
     """Write the feed only if its indicators changed. Returns True if written."""
     if read_feed_entries(spec.path) == entries:
         return False
-    content = render_feed(spec.vendor, spec.feed_type, entries, source, utc_timestamp(now))
+    content = render_feed(
+        spec.vendor, spec.feed_type, entries, source, utc_timestamp(now),
+        spec.chain_name, spec.chain_id,
+    )
     _atomic_write(spec.path, content)
     return True
 
@@ -420,6 +446,19 @@ def feed_specs(output_dir: Path) -> dict[str, FeedSpec]:
     }
 
 
+def chain_feed_specs(output_dir: Path) -> dict[str, FeedSpec]:
+    specs = feed_specs(output_dir)
+    for chain in CHAINS:
+        for folder, vendor in (("paloalto", VENDOR_PALOALTO), ("fortigate", VENDOR_FORTIGATE)):
+            for suffix, feed_type in (("ip", TYPE_IPS), ("domain", TYPE_DOMAINS)):
+                key = f"{folder}_{chain.prefix}_{suffix}"
+                specs[key] = FeedSpec(
+                    output_dir / folder / f"{chain.prefix}_{suffix}.txt",
+                    vendor, feed_type, chain.name, chain.chain_id,
+                )
+    return specs
+
+
 def generate_feed_entries(
     raw_items: Iterable[str], allowlist: Allowlist | None = None
 ) -> dict[str, list[str]]:
@@ -447,12 +486,54 @@ def update_feeds(
     """Generate and write all feeds. Nothing is written if any safety check fails."""
     entries = generate_feed_entries(raw_items, allowlist)
     specs = feed_specs(output_dir)
+    return write_prepared_feeds(specs, entries, source, max_drop_ratio, now)
+
+
+def write_prepared_feeds(
+    specs: dict[str, FeedSpec],
+    entries: dict[str, list[str]],
+    source: str,
+    max_drop_ratio: float,
+    now: datetime | None,
+) -> dict[str, bool]:
+    """Run all drop checks before replacing any file."""
     for key, spec in specs.items():
         if spec.feed_type == TYPE_DOMAINS:
             check_domain_drop(spec.path, len(entries[key]), max_drop_ratio)
     return {
         key: update_feed_file(spec, entries[key], source, now) for key, spec in specs.items()
     }
+
+
+def update_chainlist_feeds(
+    data: list[Any],
+    output_dir: Path = REPO_ROOT,
+    allowlist: Allowlist | None = None,
+    source: str = DEFAULT_URL,
+    max_drop_ratio: float = MAX_DOMAIN_DROP_RATIO,
+    now: datetime | None = None,
+) -> dict[str, bool]:
+    """Prepare and validate all aggregate and per-chain feeds before writing."""
+    entries = generate_feed_entries(iter_rpc_urls(data), allowlist)
+    for chain in CHAINS:
+        records = [
+            record for record in data
+            if isinstance(record, dict)
+            and type(record.get("chainId")) is int
+            and record["chainId"] == chain.chain_id
+        ]
+        if not records:
+            raise FeedError(f"Missing {chain.name} (ChainID {chain.chain_id}); aborting.")
+        try:
+            scoped = generate_feed_entries(iter_rpc_urls(records), allowlist)
+        except FeedError as exc:
+            raise FeedError(f"{chain.name} (ChainID {chain.chain_id}): {exc}") from exc
+        for folder in ("paloalto", "fortigate"):
+            for suffix, aggregate_suffix in (("ip", "ips"), ("domain", "domains")):
+                entries[f"{folder}_{chain.prefix}_{suffix}"] = scoped[f"{folder}_{aggregate_suffix}"]
+    return write_prepared_feeds(
+        chain_feed_specs(output_dir), entries, source, max_drop_ratio, now
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -471,8 +552,8 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         data = fetch_chainlist_data(args.url, args.timeout)
-        changed = update_feeds(
-            iter_rpc_urls(data),
+        changed = update_chainlist_feeds(
+            data,
             output_dir=args.output_dir,
             allowlist=load_allowlist(args.allowlist),
             source=args.url,
@@ -482,7 +563,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
-    specs = feed_specs(args.output_dir)
+    specs = chain_feed_specs(args.output_dir)
     for key, was_changed in changed.items():
         count = len(read_feed_entries(specs[key].path) or [])
         status = "updated" if was_changed else "unchanged"

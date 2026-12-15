@@ -1,0 +1,37 @@
+# Vendor: Palo Alto Networks
+# Type: Domains
+# Source: https://chainlist.org/rpcs.json
+# Last updated: 2026-12-03 19:51:55 UTC
+# Chain: Arbitrum One (ChainID: 42161)
+42161.rpc.thirdweb.com
+api-arbitrum-mainnet-archive.n.dwellir.com
+api.blockvectra.com
+api.stateless.solutions
+api.zan.top
+arb-mainnet.g.alchemy.com
+arb-one-mainnet.gateway.tatum.io
+arb-one.api.pocket.network
+arb1.arbitrum.io
+arbitrum-one-mainnet.gateway.tatum.io
+arbitrum-one-public.nodies.app
+arbitrum-one-rpc.blockreq.com
+arbitrum-one-rpc.publicnode.com
+arbitrum-one.public.blastapi.io
+arbitrum-one.rpc.sentio.xyz
+arbitrum.api.onfinality.io
+arbitrum.daybreak-rpc.network
+arbitrum.drpc.org
+arbitrum.gateway.tenderly.co
+arbitrum.meowrpc.com
+lb.routeme.sh
+public-arb-mainnet.fastnode.io
+public.1rpc.io
+rpc-arbitrum.blockmachine.io
+rpc.driftguard.live
+rpc.hostdefi.com
+rpc.nodeflare.app
+rpc.owlracle.info
+rpc.satelink.network
+rpc.swiftnodes.io
+rpcfree.com
+xrpc.cl

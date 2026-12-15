@@ -33,6 +33,22 @@ https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/domains
 Firewalls fetch these URLs without authentication, so they work only while the repository is
 public.
 
+The four URLs above cover **all chains**. The following additional feeds select
+RPCs by numeric ChainID; each link points to a raw feed on `main`.
+
+| Chain | ChainID | Palo Alto Networks | FortiGate |
+| --- | ---: | --- | --- |
+| Polygon | 137 | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/polygon_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/polygon_ip.txt) | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/polygon_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/polygon_ip.txt) |
+| Ethereum Sepolia | 11155111 | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/ethereum_sepolia_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/ethereum_sepolia_ip.txt) | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/ethereum_sepolia_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/ethereum_sepolia_ip.txt) |
+| BNB Smart Chain testnet | 97 | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/bnb_testnet_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/bnb_testnet_ip.txt) | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/bnb_testnet_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/bnb_testnet_ip.txt) |
+| BNB Smart Chain | 56 | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/bnb_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/bnb_ip.txt) | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/bnb_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/bnb_ip.txt) |
+| Ethereum | 1 | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/ethereum_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/ethereum_ip.txt) | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/ethereum_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/ethereum_ip.txt) |
+| Base | 8453 | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/base_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/base_ip.txt) | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/base_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/base_ip.txt) |
+| Arbitrum One | 42161 | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/arbitrum_one_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/paloalto/arbitrum_one_ip.txt) | [Domains](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/arbitrum_one_domain.txt), [IPs](https://raw.githubusercontent.com/ttakvam/block-the-chain/main/fortigate/arbitrum_one_ip.txt) |
+
+Endpoints can be shared across chains; a chain-specific feed does not guarantee
+chain-exclusive blocking. Blocking a shared endpoint can affect other chains.
+
 ## Feed format
 
 All feeds use UTF-8 and LF line endings, with one indicator per line. Comments appear only
@@ -81,8 +97,12 @@ The pipeline validates every feed before it writes any file. If a check fails,
 
 - The Chainlist download fails or returns invalid JSON.
 - No domains can be extracted.
-- A domain feed would shrink by more than 50% compared with the committed file.
+- A selected chain is missing or has no usable domains for either vendor.
+- Any full or chain-specific domain feed would shrink by more than 50% compared with its existing file.
   Override this with `--max-drop-ratio`, for example `--max-drop-ratio 1.0` to disable the check.
+
+These checks prevent any feed from being written on validation failure. Replacement is
+atomic per file, but a disk error during writing can leave a partially updated set.
 
 An IP list may be empty. In that case it contains the placeholder `0.0.0.0/32`, so the
 firewall still has a valid list to import.
@@ -143,7 +163,7 @@ The `.github/workflows/update-feeds.yml` workflow behaves as follows:
 
 - **`test`** runs on every trigger: daily schedule, manual dispatch, and push or pull request to `main`
   that touches Python, requirements, allowlist or workflow files.
-- **`update`** runs after `test` only on schedule or manual dispatch. It regenerates the feeds,
+- **`update`** runs after `test` only on schedule or manual dispatch. It regenerates all 32 feeds,
   commits `chore(feeds): update PAN-OS and FortiGate blocklists` if `paloalto/` or
   `fortigate/` changed, and pushes to `main`.
 
