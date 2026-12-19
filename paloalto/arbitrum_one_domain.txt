@@ -1,7 +1,7 @@
 # Vendor: Palo Alto Networks
 # Type: Domains
 # Source: https://chainlist.org/rpcs.json
-# Last updated: 2026-12-03 19:51:55 UTC
+# Last updated: 2026-12-19 04:19:32 UTC
 # Chain: Arbitrum One (ChainID: 42161)
 42161.rpc.thirdweb.com
 api-arbitrum-mainnet-archive.n.dwellir.com
@@ -23,6 +23,7 @@ arbitrum.daybreak-rpc.network
 arbitrum.drpc.org
 arbitrum.gateway.tenderly.co
 arbitrum.meowrpc.com
+holosol.xyz
 lb.routeme.sh
 public-arb-mainnet.fastnode.io
 public.1rpc.io

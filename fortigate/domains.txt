@@ -1,7 +1,7 @@
 # Vendor: Fortinet FortiGate
 # Type: Domains
 # Source: https://chainlist.org/rpcs.json
-# Last updated: 2026-12-14 12:58:49 UTC
+# Last updated: 2026-12-19 04:19:32 UTC
 0.48.club
 01-gravelines-004-01.rpc.tatum.io
 01-gravelines-005-01.rpc.tatum.io
@@ -948,6 +948,7 @@
 8338.rpc.thirdweb.com
 8387.rpc.thirdweb.com
 83872.rpc.thirdweb.com
+84-235-175-36.sslip.io
 84.rpc.thirdweb.com
 841.rpc.thirdweb.com
 8453.rpc.thirdweb.com
@@ -1574,7 +1575,6 @@ coralrpc.mstblockchain.com
 core.bloxberg.org
 core.drpc.org
 core.poa.network
-core.poanetwork.dev
 coredata-mainnet.hybridchain.ai
 corex-rpc.ecroxscan.com
 coston-api.flare.network
@@ -2200,6 +2200,7 @@ hk.p.bifrost-rpc.liebi.com
 holesky-rpc.nocturnode.tech
 holesky.drpc.org
 holesky.gateway.tenderly.co
+holosol.xyz
 hoodi.rpc.sentio.xyz
 horizen-testnet.rpc.caldera.xyz
 horizen.calderachain.xyz
@@ -2279,6 +2280,7 @@ iotex-network.rpc.thirdweb.com
 iotex.api.onfinality.io
 iris-evm-rpc.publicnode.com
 iris-evm.publicnode.com
+irpc.aah.name
 istanbul-rpc.metachain.dev
 istanbul.ichainscan.com
 janus.htmlcoin.com
@@ -2380,7 +2382,6 @@ l2-testnet-rpc.altscan.org
 l2-ws.hoodi.surge.wtf
 l2.nahmii.io
 l2.rarimo.com
-l7c.ai
 lachain-testnet.rpc-nodes.cedalio.dev
 lachain.rpc-nodes.cedalio.dev
 ladyrpc.us
@@ -3079,6 +3080,7 @@ preseed-testnet-1.roburna.com
 previewnet.hashio.io
 prod-forge.prod.findora.org
 prod-testnet.prod.findora.org
+project--3fd3236c-3dd1-4dc0-8690-842109f9fa62.lovable.app
 prom-rpc.eu-north-2.gateway.fm
 proof.unykorn.org
 proscan.pro
@@ -3591,6 +3593,7 @@ rpc.aicchain.io
 rpc.aifisc.io
 rpc.aifiv2.ai
 rpc.aipaw.xyz
+rpc.aistchain.org
 rpc.alephzero-testnet.gelato.digital
 rpc.alephzero.raas.gelato.cloud
 rpc.alg2-test.algen.network
@@ -3628,6 +3631,7 @@ rpc.arena-z.gg
 rpc.arficoin.com
 rpc.ariascan.org
 rpc.arieschain.org
+rpc.arithmos.fun
 rpc.ark.io
 rpc.armascan.io
 rpc.arthera.net
@@ -3732,7 +3736,6 @@ rpc.btzchain.org
 rpc.buildbear.io
 rpc.bullionsx.org
 rpc.buycex.net
-rpc.c4ei.net
 rpc.c8ntinuum.com
 rpc.c8ntinuum.io
 rpc.c8ntinuum.link
@@ -3816,6 +3819,7 @@ rpc.defi-verse.org
 rpc.degen.tips
 rpc.degenprotocol.io
 rpc.dehvo.com
+rpc.dendritic.network
 rpc.denergytestnet.com
 rpc.depinscan.io
 rpc.dev.deriw.com
@@ -3855,6 +3859,7 @@ rpc.drawchain.org
 rpc.dreyerx.com
 rpc.driftguard.live
 rpc.drilbyte.com
+rpc.droox.app
 rpc.drpc.mainnet.arc.io
 rpc.dual.network
 rpc.duckchain.io
@@ -4224,6 +4229,7 @@ rpc.nexus.testnet.apexfusion.org
 rpc.nexvora.network
 rpc.nillion.network
 rpc.nirmalxscan.com
+rpc.nloc.cc
 rpc.node1.etnd.pro
 rpc.nodeflare.app
 rpc.noion.xyz
@@ -4308,6 +4314,7 @@ rpc.plugin.global
 rpc.plume.org
 rpc.plusmain.net
 rpc.pmon.xyz
+rpc.poa.net
 rpc.pointledger.net
 rpc.polis.tech
 rpc.polygon-blackberry.gelato.digital
@@ -5074,7 +5081,6 @@ sobya-evm-rpc.nodesafe-app.xyz
 socialsmartchain.digitalnext.business
 socket.buycex.net
 socket.qubetics.com
-sokol.poa.network
 somnia-rpc.publicnode.com
 soneium-mainnet.rpc.sentio.xyz
 soneium-minato.drpc.org
@@ -5243,6 +5249,7 @@ testnet-rpc-2.irys.xyz
 testnet-rpc-2.web3games.org
 testnet-rpc-archive.tangle.tools
 testnet-rpc-hk.duckchain.io
+testnet-rpc.aere.network
 testnet-rpc.aerochain.id
 testnet-rpc.agentlayer.xyz
 testnet-rpc.ailayer.xyz
@@ -5675,6 +5682,7 @@ ws.coredao.org
 ws.datachain.network
 ws.dcnetio.cloud
 ws.devnet.xrplevm.org
+ws.droox.app
 ws.hpbnode.com
 ws.insectarium.memecore.net
 ws.json-rpc.evm.iotaledger.net
@@ -5803,6 +5811,7 @@ zetachain-mainnet.public.blastapi.io
 zetachain-testnet.public.blastapi.io
 zeus-rpc.mainnet.kortana.xyz
 zilliqa-isolated-server.zilliqa.com
+zircon-rpc.kubrix.network
 zircuit-mainnet.drpc.org
 zircuit.rpc.sentio.xyz
 zitcoin.us
